@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { StudioCandidate, PipelineStatus, ApplicationRecord, EditorialTheme } from './types';
 import { SEED_STUDIOS } from './data/seedStudios';
 import { SEED_RECORDS } from './data/seedRecords';
 import { sanitizeStudios } from './utils/sanitize';
+import { getNextRecordId, sortRecordsStandard } from './utils/idHelper';
 import { Header } from './components/Header';
 import { RadarDiscovery } from './components/RadarDiscovery';
 import { RecordsIndexView } from './components/RecordsIndexView';
@@ -21,11 +22,9 @@ export default function App() {
       try {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Merge with master seed studios so no candidates are lost
-          const map = new Map<string, StudioCandidate>();
-          SEED_STUDIOS.forEach((s) => map.set(s.id, s));
-          parsed.forEach((s) => map.set(s.id, s));
-          return sanitizeStudios(Array.from(map.values()));
+          const parsedIds = new Set(parsed.map((s) => s.id));
+          const missingSeeds = SEED_STUDIOS.filter((s) => !parsedIds.has(s.id));
+          return sanitizeStudios([...parsed, ...missingSeeds]);
         }
       } catch (e) {
         console.error('Failed to parse saved studios from localStorage', e);
@@ -36,22 +35,21 @@ export default function App() {
 
   // Records state (User's master application index, target list, and direct outreach)
   const [records, setRecords] = useState<ApplicationRecord[]>(() => {
-    const saved = localStorage.getItem('kylie_career_records_v1');
-    if (saved) {
+    const savedV4 = localStorage.getItem('kylie_career_records_v4');
+    if (savedV4) {
       try {
-        const parsed = JSON.parse(saved);
+        const parsed = JSON.parse(savedV4);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Merge with master seed records so no applications are lost
-          const map = new Map<string, ApplicationRecord>();
-          SEED_RECORDS.forEach((r) => map.set(r.id, r));
-          parsed.forEach((r) => map.set(r.id, r));
-          return Array.from(map.values());
+          const parsedIds = new Set(parsed.map((r) => r.id));
+          const missingSeeds = SEED_RECORDS.filter((r) => !parsedIds.has(r.id));
+          return sortRecordsStandard([...parsed, ...missingSeeds]);
         }
       } catch (e) {
-        console.error('Failed to parse saved records from localStorage', e);
+        console.error('Failed to parse saved records v4 from localStorage', e);
       }
     }
-    return SEED_RECORDS;
+    // If upgrading from v3, seed fresh MASTER_RECORDS to pick up enriched updates
+    return sortRecordsStandard(SEED_RECORDS);
   });
 
   const [activeTab, setActiveTab] = useState<'radar' | 'records' | 'inspector' | 'pipeline' | 'dna'>('records');
@@ -59,7 +57,49 @@ export default function App() {
   const [selectedDossierStudio, setSelectedDossierStudio] = useState<StudioCandidate | null>(null);
   const [selectedOutreachStudio, setSelectedOutreachStudio] = useState<StudioCandidate | null>(null);
 
-  // Persistence
+  // Initial Sync from Server Storage (Dual-layer persistence: localStorage + Server Disk)
+  const isInitialMount = useRef(true);
+
+  useEffect(() => {
+    const fetchServerState = async () => {
+      try {
+        const res = await fetch('/api/state');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.records) && data.records.length > 0) {
+            setRecords((prev) => {
+              // Lossless union merge: SEED_RECORDS + Server Records + Local Records
+              const map = new Map<string, ApplicationRecord>();
+              SEED_RECORDS.forEach((r) => map.set(r.id, r));
+              data.records.forEach((r: ApplicationRecord) => {
+                map.set(r.id, r);
+              });
+              prev.forEach((r) => {
+                if (!map.has(r.id)) {
+                  map.set(r.id, r);
+                }
+              });
+              return sortRecordsStandard(Array.from(map.values()));
+            });
+          }
+          if (data && Array.isArray(data.studios) && data.studios.length > 0) {
+            setStudios((prev) => {
+              const map = new Map<string, StudioCandidate>();
+              SEED_STUDIOS.forEach((s) => map.set(s.id, s));
+              data.studios.forEach((s: StudioCandidate) => map.set(s.id, s));
+              prev.forEach((s) => map.set(s.id, s));
+              return sanitizeStudios(Array.from(map.values()));
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('Server state sync failed, using localStorage cache:', e);
+      }
+    };
+    fetchServerState();
+  }, []);
+
+  // Save to LocalStorage immediately
   useEffect(() => {
     try {
       localStorage.setItem('kylie_career_studios_v1', JSON.stringify(studios));
@@ -70,11 +110,32 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('kylie_career_records_v1', JSON.stringify(records));
+      localStorage.setItem('kylie_career_records_v4', JSON.stringify(records));
+      // Clean up legacy keys
+      localStorage.removeItem('kylie_career_records_v1');
+      localStorage.removeItem('kylie_career_records_v2');
+      localStorage.removeItem('kylie_career_records_v3');
     } catch (e) {
       console.warn('LocalStorage save failed for records:', e);
     }
   }, [records]);
+
+  // Server disk sync: sync immediately on data changes
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
+    const payload = JSON.stringify({ studios, records });
+    fetch('/api/state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    }).catch((err) => {
+      console.warn('Server state save failed:', err);
+    });
+  }, [studios, records]);
 
   // Master Backup Export & Import Handlers
   const handleExportBackup = () => {
@@ -128,7 +189,7 @@ export default function App() {
   };
 
   const handleResetToMasterSeed = () => {
-    if (window.confirm('确定要同步并重置为主数据库（57 个工作室 & 32 条投递记录）吗？')) {
+    if (window.confirm(`确定要同步并重置为主数据库（${SEED_STUDIOS.length} 个工作室 & ${SEED_RECORDS.length} 条记录）吗？`)) {
       setStudios(sanitizeStudios(SEED_STUDIOS));
       setRecords(SEED_RECORDS);
     }
@@ -144,12 +205,7 @@ export default function App() {
   };
 
   const handleBulkImportRecords = (newRecords: ApplicationRecord[]) => {
-    setRecords((prev) => {
-      const map = new Map<string, ApplicationRecord>();
-      prev.forEach((r) => map.set(r.id, r));
-      newRecords.forEach((r) => map.set(r.id, r));
-      return Array.from(map.values());
-    });
+    setRecords(newRecords);
   };
 
   const handleDeleteRecord = (id: string) => {
@@ -158,13 +214,11 @@ export default function App() {
 
   // Quick log a studio from Radar straight into the Application Index
   const handleQuickLogStudioToRecords = (studio: StudioCandidate) => {
-    const nextNum = (records.filter((r) => r.category === 'application').length + 1)
-      .toString()
-      .padStart(3, '0');
+    const nextId = getNextRecordId(records, 'application');
     const today = new Date().toISOString().split('T')[0];
 
     const newRecord: ApplicationRecord = {
-      id: `APP-${nextNum}`,
+      id: nextId,
       category: 'application',
       date: today,
       company: studio?.name || 'Studio Candidate',

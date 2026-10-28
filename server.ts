@@ -1,12 +1,53 @@
 import express from "express";
 import path from "path";
+import fs from "fs";
 import { GoogleGenAI } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 
 const app = express();
 const PORT = 3000;
 
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "25mb" }));
+
+const PERSISTED_DATA_PATH = path.resolve(process.cwd(), "src/data/persistedState.json");
+
+// Persistent State Storage Endpoints
+app.get("/api/state", (req, res) => {
+  try {
+    if (fs.existsSync(PERSISTED_DATA_PATH)) {
+      const raw = fs.readFileSync(PERSISTED_DATA_PATH, "utf-8");
+      const parsed = JSON.parse(raw);
+      return res.json(parsed);
+    }
+    return res.json({ studios: null, records: null });
+  } catch (err: any) {
+    console.warn("[Storage API] Failed to load persisted state:", err);
+    return res.status(500).json({ error: "Failed to read state file" });
+  }
+});
+
+app.post("/api/state", (req, res) => {
+  try {
+    const { studios, records } = req.body;
+    const payload = {
+      studios: Array.isArray(studios) ? studios : undefined,
+      records: Array.isArray(records) ? records : undefined,
+      updatedAt: new Date().toISOString(),
+    };
+    
+    // Ensure dir exists
+    const dir = path.dirname(PERSISTED_DATA_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    
+    fs.writeFileSync(PERSISTED_DATA_PATH, JSON.stringify(payload, null, 2), "utf-8");
+    return res.json({ success: true, timestamp: payload.updatedAt });
+  } catch (err: any) {
+    console.error("[Storage API] Failed to write persisted state:", err);
+    return res.status(500).json({ error: "Failed to save state file" });
+  }
+});
 
 function getGenAI(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY?.trim();

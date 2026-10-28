@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { ApplicationRecord, RecordCategory, ApplicationStatus, EditorialTheme, APPLICATION_CHANNEL_OPTIONS } from '../types';
 import { EDITORIAL_PALETTES } from '../utils/theme';
+import { getNextRecordId, sortRecords, RecordSortField, RecordSortDirection } from '../utils/idHelper';
 import {
   ExternalLink,
   Search,
@@ -24,7 +25,10 @@ import {
   Globe,
   Mail,
   Share2,
-  X
+  X,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 
 interface RecordsIndexViewProps {
@@ -51,10 +55,21 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [channelFilter, setChannelFilter] = useState<string>('all');
+  const [sortField, setSortField] = useState<RecordSortField>('date');
+  const [sortDirection, setSortDirection] = useState<RecordSortDirection>('desc');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [copiedNotification, setCopiedNotification] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleToggleSort = (field: RecordSortField) => {
+    if (sortField === field) {
+      setSortDirection((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setSortField(field);
+      setSortDirection(field === 'company' || field === 'status' ? 'asc' : 'desc');
+    }
+  };
 
   // New Record Form State
   const [newCompany, setNewCompany] = useState('');
@@ -82,9 +97,9 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
     };
   }, [records]);
 
-  // Filtered Records
+  // Filtered & Sorted Records
   const filteredRecords = useMemo(() => {
-    return records.filter((rec) => {
+    const matched = records.filter((rec) => {
       if (activeCategory !== 'all' && rec.category !== activeCategory) {
         return false;
       }
@@ -108,7 +123,9 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
       }
       return true;
     });
-  }, [records, activeCategory, statusFilter, channelFilter, searchQuery]);
+
+    return sortRecords(matched, sortField, sortDirection);
+  }, [records, activeCategory, statusFilter, channelFilter, searchQuery, sortField, sortDirection]);
 
   const handleStatusChange = (record: ApplicationRecord, newSt: ApplicationStatus) => {
     const today = new Date().toISOString().split('T')[0];
@@ -133,9 +150,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
     if (!newCompany.trim()) return;
 
     const today = new Date().toISOString().split('T')[0];
-    const prefix = newCategory === 'application' ? 'APP' : newCategory === 'target' ? 'TGT' : 'DIR';
-    const nextNum = records.length + 1;
-    const nextId = `${prefix}-${String(nextNum).padStart(2, '0')}`;
+    const nextId = getNextRecordId(records, newCategory);
 
     const recordToAdd: ApplicationRecord = {
       id: nextId,
@@ -696,8 +711,30 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
           </button>
         </div>
 
-        {/* Status Filter, Channel Filter & Search */}
+        {/* Status Filter, Channel Filter, Sort Selector & Search */}
         <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap gap-y-2">
+          {/* Explicit Sort Select */}
+          <div className="flex items-center space-x-1 bg-[#f4f2ea] border border-[#ded9cb] rounded-full px-2.5 py-1">
+            <ArrowUpDown className="w-3 h-3 text-[#5a766a]" />
+            <select
+              value={`${sortField}-${sortDirection}`}
+              onChange={(e) => {
+                const [f, d] = e.target.value.split('-') as [RecordSortField, RecordSortDirection];
+                setSortField(f);
+                setSortDirection(d);
+              }}
+              className="bg-transparent border-none text-[#0c2b21] text-xs font-semibold focus:outline-none cursor-pointer pr-1"
+            >
+              <option value="date-desc">Date: Newest First (最新在前)</option>
+              <option value="date-asc">Date: Oldest First (最早在前)</option>
+              <option value="id-desc">ID: High to Low (编号倒序)</option>
+              <option value="id-asc">ID: Low to High (编号正序)</option>
+              <option value="company-asc">Studio: A → Z</option>
+              <option value="company-desc">Studio: Z → A</option>
+              <option value="status-asc">Status: Grouped</option>
+            </select>
+          </div>
+
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -726,7 +763,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
           </select>
 
           {/* Search Box */}
-          <div className="relative w-full sm:w-56">
+          <div className="relative w-full sm:w-52">
             <Search className="w-3.5 h-3.5 text-[#6c867a] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -744,14 +781,91 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#f4f2ea] text-[#0c2b21] border-b border-[#ded9cb] text-[10px] font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-4 w-24">ID</th>
-                <th className="py-3.5 px-3 w-28">Date</th>
-                <th className="py-3.5 px-4">Studio / Practice</th>
+              <tr className="bg-[#f4f2ea] text-[#0c2b21] border-b border-[#ded9cb] text-[10px] font-bold uppercase tracking-wider select-none">
+                {/* ID Header */}
+                <th
+                  onClick={() => handleToggleSort('id')}
+                  className="py-3.5 px-4 w-24 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  title="Click to sort by ID"
+                >
+                  <div className="flex items-center space-x-1">
+                    <span>ID</span>
+                    {sortField === 'id' ? (
+                      sortDirection === 'desc' ? (
+                        <ArrowDown className="w-3 h-3 text-[#0c2b21]" />
+                      ) : (
+                        <ArrowUp className="w-3 h-3 text-[#0c2b21]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3 h-3 text-[#9ab0a5] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </div>
+                </th>
+
+                {/* Date Header */}
+                <th
+                  onClick={() => handleToggleSort('date')}
+                  className="py-3.5 px-3 w-32 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  title="Click to sort by Date"
+                >
+                  <div className="flex items-center space-x-1">
+                    <span>Date</span>
+                    {sortField === 'date' ? (
+                      sortDirection === 'desc' ? (
+                        <ArrowDown className="w-3 h-3 text-[#0c2b21]" />
+                      ) : (
+                        <ArrowUp className="w-3 h-3 text-[#0c2b21]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3 h-3 text-[#9ab0a5] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </div>
+                </th>
+
+                {/* Studio / Practice Header */}
+                <th
+                  onClick={() => handleToggleSort('company')}
+                  className="py-3.5 px-4 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  title="Click to sort by Studio name"
+                >
+                  <div className="flex items-center space-x-1">
+                    <span>Studio / Practice</span>
+                    {sortField === 'company' ? (
+                      sortDirection === 'asc' ? (
+                        <ArrowUp className="w-3 h-3 text-[#0c2b21]" />
+                      ) : (
+                        <ArrowDown className="w-3 h-3 text-[#0c2b21]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3 h-3 text-[#9ab0a5] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </div>
+                </th>
+
                 <th className="py-3.5 px-4">Role / Scope</th>
                 <th className="py-3.5 px-3">CV Track</th>
                 <th className="py-3.5 px-3">Channels</th>
-                <th className="py-3.5 px-3 w-32">Status</th>
+
+                {/* Status Header */}
+                <th
+                  onClick={() => handleToggleSort('status')}
+                  className="py-3.5 px-3 w-32 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  title="Click to sort by Status"
+                >
+                  <div className="flex items-center space-x-1">
+                    <span>Status</span>
+                    {sortField === 'status' ? (
+                      sortDirection === 'asc' ? (
+                        <ArrowUp className="w-3 h-3 text-[#0c2b21]" />
+                      ) : (
+                        <ArrowDown className="w-3 h-3 text-[#0c2b21]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3 h-3 text-[#9ab0a5] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </div>
+                </th>
+
                 <th className="py-3.5 px-4">Notes / Response</th>
                 <th className="py-3.5 px-3 text-right">Actions</th>
               </tr>
