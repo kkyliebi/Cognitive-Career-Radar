@@ -24,7 +24,11 @@ export function sortRecords(
     if (field === 'date') {
       const dateA = a.date || '';
       const dateB = b.date || '';
-      if (dateA !== dateB) {
+      const isDatedA = /^\d{4}/.test(dateA);
+      const isDatedB = /^\d{4}/.test(dateB);
+      if (isDatedA !== isDatedB) {
+        result = isDatedA ? 1 : -1;
+      } else if (dateA !== dateB) {
         result = dateA.localeCompare(dateB);
       } else {
         // Tie breaker for same date: Category hierarchy, then Numeric ID
