@@ -17,7 +17,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 export default function App() {
   // Studios state (Autonomous Radar discovery candidates)
   const [studios, setStudios] = useState<StudioCandidate[]>(() => {
-    const saved = localStorage.getItem('kylie_career_studios_v1');
+    const saved = localStorage.getItem('kylie_career_studios_v2');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -102,7 +102,8 @@ export default function App() {
   // Save to LocalStorage immediately
   useEffect(() => {
     try {
-      localStorage.setItem('kylie_career_studios_v1', JSON.stringify(studios));
+      localStorage.setItem('kylie_career_studios_v2', JSON.stringify(studios));
+      localStorage.removeItem('kylie_career_studios_v1');
     } catch (e) {
       console.warn('LocalStorage save failed for studios:', e);
     }
@@ -291,7 +292,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ErrorBoundary fallbackTitle="Error loading view">
           {/* Tab 01: Radar Explorer */}
           {activeTab === 'radar' && (
@@ -372,7 +373,7 @@ export default function App() {
 
       {/* Editorial Publication Colophon Footer */}
       <footer className="border-t border-[#ded9cb] bg-white/90 backdrop-blur-md py-7 text-xs text-[#557164]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#d4f04c] border border-[#0c2b21]/20" />
             <span className="font-serif font-bold text-[#0c2b21] text-sm">KYLIE BI // CAREER OPERATING SYSTEM</span>

@@ -144,7 +144,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Masthead Headline & Quick Metric Chips */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2 mb-1">

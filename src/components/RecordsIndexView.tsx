@@ -389,37 +389,37 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
     switch (channel) {
       case 'Website':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#eef2f6] text-[#243c5a] border border-[#cbd5e1]">
-            <Globe className="w-2.5 h-2.5 mr-1 text-[#475569]" />
-            Website
+          <span className="inline-flex items-center max-w-full px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#eef2f6] text-[#243c5a] border border-[#cbd5e1]" title="Website">
+            <Globe className="w-2.5 h-2.5 mr-1 text-[#475569] shrink-0" />
+            <span className="truncate">Website</span>
           </span>
         );
       case 'Direct Email':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-[#bae6fd]">
-            <Mail className="w-2.5 h-2.5 mr-1 text-[#0284c7]" />
-            Direct Email
+          <span className="inline-flex items-center max-w-full px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-[#bae6fd]" title="Direct Email">
+            <Mail className="w-2.5 h-2.5 mr-1 text-[#0284c7] shrink-0" />
+            <span className="truncate">Direct Email</span>
           </span>
         );
       case 'Website + Direct Email':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#eefcf4] text-[#0a3824] border border-[#9de6c7]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] mr-1" />
-            Website + Email
+          <span className="inline-flex items-center max-w-full px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#eefcf4] text-[#0a3824] border border-[#9de6c7]" title="Website + Direct Email">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] mr-1 shrink-0" />
+            <span className="truncate">Website + Email</span>
           </span>
         );
       case 'Social Media':
       case 'social media':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#fce7f3] text-[#9d174d] border border-[#fbcfe8]">
-            <Share2 className="w-2.5 h-2.5 mr-1 text-[#db2777]" />
-            Social Media
+          <span className="inline-flex items-center max-w-full px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#fce7f3] text-[#9d174d] border border-[#fbcfe8]" title="Social Media">
+            <Share2 className="w-2.5 h-2.5 mr-1 text-[#db2777] shrink-0" />
+            <span className="truncate">Social Media</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#f4f2ea] text-[#557164] border border-[#e2ded4]">
-            {channel || 'Website'}
+          <span className="inline-flex items-center max-w-full px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#f4f2ea] text-[#557164] border border-[#e2ded4]" title={channel || 'Website'}>
+            <span className="truncate">{channel || 'Website'}</span>
           </span>
         );
     }
@@ -435,8 +435,8 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
           <div className={`editorial-watermark text-8xl ${palette.headlineAccentClass}`}>Overcommitted</div>
         </div>
 
-        <div className="space-y-2 max-w-2xl relative z-10">
-          <div className="flex items-center space-x-2.5 text-xs">
+        <div className="space-y-2 max-w-3xl relative z-10">
+          <div className="flex items-center space-x-2.5 text-xs flex-wrap gap-y-1">
             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${palette.eyebrowBgClass} ${palette.eyebrowTextClass}`}>
               CHAPTER 01 · MASTER LEDGER
             </span>
@@ -456,7 +456,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
         </div>
 
         {/* Action Buttons in Superside Style */}
-        <div className="flex flex-wrap items-center gap-2 relative z-10">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 shrink-0 relative z-10">
           <input
             type="file"
             ref={fileInputRef}
@@ -663,12 +663,12 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
       </div>
 
       {/* Filter & View Switching Bar */}
-      <div className="bg-white rounded-2xl p-3 border border-[#e4e0d5] shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl p-3 border border-[#e4e0d5] shadow-xs flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
         {/* Editorial Category Filter Pills */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => setActiveCategory('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-medium ${
+            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-medium ${
               activeCategory === 'all'
                 ? 'bg-[#0c2b21] text-white font-bold shadow-xs'
                 : 'bg-[#f4f2ea] text-[#345244] hover:bg-[#eae6dc]'
@@ -679,7 +679,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
 
           <button
             onClick={() => setActiveCategory('application')}
-            className={`px-3.5 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
+            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
               activeCategory === 'application'
                 ? 'bg-[#9ad3fa] text-[#082d47] font-bold shadow-xs'
                 : 'bg-[#f4f2ea] text-[#082d47] hover:bg-[#e0f2fe]'
@@ -690,7 +690,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
 
           <button
             onClick={() => setActiveCategory('target')}
-            className={`px-3.5 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
+            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
               activeCategory === 'target'
                 ? 'bg-[#fca590] text-[#4f1609] font-bold shadow-xs'
                 : 'bg-[#f4f2ea] text-[#4f1609] hover:bg-[#ffe4de]'
@@ -701,7 +701,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
 
           <button
             onClick={() => setActiveCategory('outreach')}
-            className={`px-3.5 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
+            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
               activeCategory === 'outreach'
                 ? 'bg-[#f7a8d8] text-[#58153c] font-bold shadow-xs'
                 : 'bg-[#f4f2ea] text-[#58153c] hover:bg-[#fce7f3]'
@@ -712,7 +712,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
         </div>
 
         {/* Status Filter, Channel Filter, Sort Selector & Search */}
-        <div className="flex items-center space-x-2 flex-wrap sm:flex-nowrap gap-y-2">
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           {/* Explicit Sort Select */}
           <div className="flex items-center space-x-1 bg-[#f4f2ea] border border-[#ded9cb] rounded-full px-2.5 py-1">
             <ArrowUpDown className="w-3 h-3 text-[#5a766a]" />
@@ -779,13 +779,13 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
       {/* Main Editorial Ledger Table View */}
       <div className="bg-white rounded-3xl border border-[#e4e0d5] overflow-hidden shadow-[0_2px_12px_rgba(12,43,33,0.04)]">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
+          <table className="w-full min-w-[1100px] table-fixed text-left text-xs border-collapse">
             <thead>
               <tr className="bg-[#f4f2ea] text-[#0c2b21] border-b border-[#ded9cb] text-[10px] font-bold uppercase tracking-wider select-none">
                 {/* ID Header */}
                 <th
                   onClick={() => handleToggleSort('id')}
-                  className="py-3.5 px-4 w-24 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  className="py-3.5 pl-4 pr-2.5 w-[7%] cursor-pointer hover:bg-[#eae6dc] transition-colors group"
                   title="Click to sort by ID"
                 >
                   <div className="flex items-center space-x-1">
@@ -805,7 +805,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                 {/* Date Header */}
                 <th
                   onClick={() => handleToggleSort('date')}
-                  className="py-3.5 px-3 w-32 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  className="py-3.5 px-3 w-[8%] cursor-pointer hover:bg-[#eae6dc] transition-colors group"
                   title="Click to sort by Date"
                 >
                   <div className="flex items-center space-x-1">
@@ -825,31 +825,31 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                 {/* Studio / Practice Header */}
                 <th
                   onClick={() => handleToggleSort('company')}
-                  className="py-3.5 px-4 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  className="py-3.5 px-3 w-[12.5%] cursor-pointer hover:bg-[#eae6dc] transition-colors group"
                   title="Click to sort by Studio name"
                 >
                   <div className="flex items-center space-x-1">
-                    <span>Studio / Practice</span>
+                    <span className="truncate">Studio / Practice</span>
                     {sortField === 'company' ? (
                       sortDirection === 'asc' ? (
-                        <ArrowUp className="w-3 h-3 text-[#0c2b21]" />
+                        <ArrowUp className="w-3 h-3 text-[#0c2b21] shrink-0" />
                       ) : (
-                        <ArrowDown className="w-3 h-3 text-[#0c2b21]" />
+                        <ArrowDown className="w-3 h-3 text-[#0c2b21] shrink-0" />
                       )
                     ) : (
-                      <ArrowUpDown className="w-3 h-3 text-[#9ab0a5] opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <ArrowUpDown className="w-3 h-3 text-[#9ab0a5] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                     )}
                   </div>
                 </th>
 
-                <th className="py-3.5 px-4">Role / Scope</th>
-                <th className="py-3.5 px-3">CV Track</th>
-                <th className="py-3.5 px-3">Channels</th>
+                <th className="py-3.5 px-3 w-[18.5%]">Role / Scope</th>
+                <th className="py-3.5 px-3 w-[13.5%]">CV Track</th>
+                <th className="py-3.5 px-3 w-[10%]">Channels</th>
 
                 {/* Status Header */}
                 <th
                   onClick={() => handleToggleSort('status')}
-                  className="py-3.5 px-3 w-32 cursor-pointer hover:bg-[#eae6dc] transition-colors group"
+                  className="py-3.5 px-3 w-[9.5%] cursor-pointer hover:bg-[#eae6dc] transition-colors group"
                   title="Click to sort by Status"
                 >
                   <div className="flex items-center space-x-1">
@@ -866,8 +866,8 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                   </div>
                 </th>
 
-                <th className="py-3.5 px-4">Notes / Response</th>
-                <th className="py-3.5 px-3 text-right">Actions</th>
+                <th className="py-3.5 px-3 w-[15.5%]">Notes / Response</th>
+                <th className="py-3.5 pl-2.5 pr-4 w-[5.5%] text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ede9df]">
@@ -884,8 +884,8 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                       }`}
                     >
                       {/* ID Column */}
-                      <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="font-mono font-bold text-[#0c2b21] bg-[#eef5f1] border border-[#cfdfd6] px-2 py-0.5 rounded-md text-[10px]">
+                      <td className="py-3.5 pl-4 pr-2.5 whitespace-nowrap">
+                        <span className="font-mono font-bold text-[#0c2b21] bg-[#eef5f1] border border-[#cfdfd6] px-1.5 py-0.5 rounded-md text-[10px]">
                           {record.id}
                         </span>
                       </td>
@@ -896,9 +896,9 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                       </td>
 
                       {/* Company Name with outbound link */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center space-x-1.5">
-                          <span className="font-serif font-bold text-sm text-[#0c2b21] group-hover:text-[#18523f] transition-colors">
+                      <td className="py-3.5 px-3 overflow-hidden">
+                        <div className="flex items-center space-x-1">
+                          <span className="font-serif font-bold text-[13px] text-[#0c2b21] group-hover:text-[#18523f] transition-colors leading-snug line-clamp-2">
                             {record.company}
                           </span>
                           {record.applicationLink && record.applicationLink !== 'https://' && (
@@ -906,7 +906,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                               href={record.applicationLink}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[#718d80] hover:text-[#0c2b21] transition-colors p-0.5"
+                              className="text-[#718d80] hover:text-[#0c2b21] transition-colors p-0.5 shrink-0"
                               title="Open link"
                             >
                               <ExternalLink className="w-3 h-3" />
@@ -914,16 +914,16 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                           )}
                         </div>
                         {record.compensation && record.compensation !== '—' && (
-                          <div className="text-[11px] text-[#0a3824] font-semibold mt-0.5 flex items-center space-x-1">
-                            <DollarSign className="w-2.5 h-2.5" />
-                            <span>{record.compensation}</span>
+                          <div className="text-[11px] text-[#0a3824] font-semibold mt-0.5 flex items-center space-x-1 truncate">
+                            <DollarSign className="w-2.5 h-2.5 shrink-0" />
+                            <span className="truncate">{record.compensation}</span>
                           </div>
                         )}
                       </td>
 
                       {/* Position */}
-                      <td className="py-3.5 px-4">
-                        <span className="text-[#244133] font-medium line-clamp-1">
+                      <td className="py-3.5 px-3 overflow-hidden">
+                        <span className="text-[#244133] font-medium line-clamp-2 leading-snug">
                           {record.position || record.purpose || '—'}
                         </span>
                         {isTarget && record.targetRoles && (
@@ -932,16 +932,16 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                           </div>
                         )}
                         {isOutreach && record.targetAccount && (
-                          <div className="text-[10px] text-[#082d47] font-semibold mt-0.5">
+                          <div className="text-[10px] text-[#082d47] font-semibold mt-0.5 truncate">
                             Lead: {record.targetAccount}
                           </div>
                         )}
                       </td>
 
                       {/* CV Version */}
-                      <td className="py-3.5 px-3">
+                      <td className="py-3.5 px-3 overflow-hidden">
                         <span
-                          className={`text-[10px] px-2.5 py-0.5 rounded-full border inline-block max-w-[160px] truncate font-semibold ${
+                          className={`text-[10px] px-2.5 py-0.5 rounded-full border block w-full truncate font-semibold ${
                             record.cvVersion.includes('Automotive')
                               ? 'text-[#58153c] bg-[#fce7f3] border-[#f7a8d8]'
                               : 'text-[#082d47] bg-[#e0f2fe] border-[#9ad3fa]'
@@ -953,11 +953,12 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                       </td>
 
                       {/* Channels */}
-                      <td className="py-3.5 px-3 whitespace-nowrap">
+                      <td className="py-3.5 px-3 overflow-hidden">
                         <select
                           value={record.applicationChannels || 'Website'}
                           onChange={(e) => handleChannelChange(record, e.target.value)}
-                          className="bg-transparent border-none text-[11px] cursor-pointer font-bold text-[#0c2b21] p-0 focus:outline-none max-w-[145px]"
+                          title={record.applicationChannels || 'Website'}
+                          className="bg-transparent border-none text-[11px] cursor-pointer font-bold text-[#0c2b21] p-0 focus:outline-none w-full truncate"
                         >
                           {APPLICATION_CHANNEL_OPTIONS.map((opt) => (
                             <option key={opt} value={opt}>
@@ -976,11 +977,11 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                       </td>
 
                       {/* Status */}
-                      <td className="py-3.5 px-3 whitespace-nowrap">
+                      <td className="py-3.5 px-3 overflow-hidden">
                         <select
                           value={record.status}
                           onChange={(e) => handleStatusChange(record, e.target.value as ApplicationStatus)}
-                          className="bg-transparent border-none text-[11px] cursor-pointer font-bold text-[#0c2b21] p-0 focus:outline-none"
+                          className="bg-transparent border-none text-[11px] cursor-pointer font-bold text-[#0c2b21] p-0 focus:outline-none w-full truncate"
                         >
                           <option value="Applied">Applied</option>
                           <option value="Outreach Sent">Pitch Sent</option>
@@ -995,20 +996,20 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                       </td>
 
                       {/* Feedback / Timeline */}
-                      <td className="py-3.5 px-4">
-                        <span className="text-xs text-[#28483a] font-editorial italic line-clamp-1">
+                      <td className="py-3.5 px-3 overflow-hidden">
+                        <span className="text-xs text-[#28483a] font-editorial italic line-clamp-2 leading-snug">
                           {record.feedback || '—'}
                         </span>
                         {record.lastUpdate && (
-                          <span className="text-[10px] text-[#718d80] block mt-0.5 font-mono">
+                          <span className="text-[10px] text-[#718d80] block mt-0.5 font-mono truncate">
                             Updated: {record.lastUpdate}
                           </span>
                         )}
                       </td>
 
                       {/* Actions */}
-                      <td className="py-3.5 px-3 text-right whitespace-nowrap">
-                        <div className="flex items-center justify-end space-x-1">
+                      <td className="py-3.5 pl-2.5 pr-4 text-right whitespace-nowrap">
+                        <div className="flex items-center justify-end space-x-0.5">
                           <button
                             onClick={() => setExpandedId(isExpanded ? null : record.id)}
                             className="p-1.5 rounded-full text-[#6c867a] hover:text-[#0c2b21] hover:bg-[#f0ece2] transition-colors"

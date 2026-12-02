@@ -121,9 +121,9 @@ export const SEED_STUDIOS: StudioCandidate[] = [
       "Boutique model centered on strategic research rather than large-scale production",
       "Project work is heavily consultative and speculative"
     ],
-    "whyItFitsKylie": "Kylie's background in Politecnico di Milano systems design, combined with her focus on Agent Experience (AX) and speculative scenario building, makes her uniquely qualified for Near Future Lab's design fiction methodologies.",
+    "whyItFitsKylie": "Kylie's background at NABA (Nuova Accademia di Belle Arti, Milano) in visual design and integrated communication, combined with her focus on Agent Experience (AX) and speculative scenario building, makes her uniquely qualified for Near Future Lab's design fiction methodologies.",
     "recommendedCVTrack": "Creative / Design version",
-    "outreachPitchAngle": "My design practice focuses on structuring emerging AI paradigms into diegetic artifacts and speculative interaction frameworks. I would love to share how my systems design background from Politecnico di Milano can contribute to Near Future Lab's design fiction initiatives.",
+    "outreachPitchAngle": "My design practice focuses on structuring emerging AI paradigms into diegetic artifacts and speculative interaction frameworks. I would love to share how my MA background in Visual Design & Integrated Marketing Communication from NABA (Nuova Accademia di Belle Arti, Milano) can contribute to Near Future Lab's design fiction initiatives.",
     "keyWorkExamples": [
       "The Manual of Design Fiction",
       "Quick Start Guide to Design Fiction"
@@ -294,9 +294,9 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     "potentialFrictions": [
       "Heavy academic/research orientation requires strong narrative grounding to ensure commercial translation"
     ],
-    "whyItFitsKylie": "Kylie's background at Politecnico di Milano and her mastery of systems design bridge Space Caviar's critical speculative research with tangible physical-digital artefact realization.",
+    "whyItFitsKylie": "Kylie's background at NABA (Nuova Accademia di Belle Arti, Milano) and her mastery of visual communication and systems design bridge Space Caviar's critical speculative research with tangible physical-digital artefact realization.",
     "recommendedCVTrack": "Creative / Design version",
-    "outreachPitchAngle": "As a Politecnico di Milano systems designer specializing in speculative narratives, I translate complex tech futures into tangible physical and interactive environments. I would love to discuss how my experience in campaign systems and spatial storytelling can expand Space Caviar's research-driven exhibition systems.",
+    "outreachPitchAngle": "As a NABA (Nuova Accademia di Belle Arti, Milano) Master's graduate specializing in visual systems and speculative narratives, I translate complex tech futures into tangible physical and interactive environments. I would love to discuss how my experience in campaign systems and spatial storytelling can expand Space Caviar's research-driven exhibition systems.",
     "keyWorkExamples": [
       "Non-Extractive Architecture Exhibition System",
       "Algorithmic Architecture Research"
@@ -422,7 +422,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     ],
     "whyItFitsKylie": "Kylie's capability as a 'translator of possibilities' and systems designer in Milan enables her to structure complex technical and ecological domains into clear physical exhibition systems.",
     "recommendedCVTrack": "Creative / Design version",
-    "outreachPitchAngle": "As a Milan-based multidisciplinary systems designer from Politecnico di Milano, I specialize in structuring complex narrative domains into physical artefacts and spatial systems. I am keen to explore how my experience coordinating multi-stakeholder design transformations can support Formafantasma’s research and exhibition initiatives.",
+    "outreachPitchAngle": "As a Milan-based multidisciplinary visual designer from NABA (Nuova Accademia di Belle Arti, Milano), I specialize in structuring complex narrative domains into physical artefacts and spatial systems. I am keen to explore how my experience coordinating multi-stakeholder design transformations can support Formafantasma’s research and exhibition initiatives.",
     "keyWorkExamples": [
       "Cambio Research Exhibition",
       "Prada Frames Symposia Series"
@@ -505,9 +505,9 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     "potentialFrictions": [
       "May lean traditional on physical industrial workflows compared to pure speculative AI research"
     ],
-    "whyItFitsKylie": "Kylie's Politecnico di Milano background in multidisciplinary communication and systems design aligns directly with DGI's approach to translating complex enterprise challenges into cohesive physical and digital experiences.",
+    "whyItFitsKylie": "Kylie's NABA (Nuova Accademia di Belle Arti, Milano) background in visual design and integrated communication aligns directly with DGI's approach to translating complex enterprise challenges into cohesive physical and digital experiences.",
     "recommendedCVTrack": "Creative / Design version",
-    "outreachPitchAngle": "As a Politecnico di Milano Master's graduate specializing in translating complex technological systems into tangible physical and digital interactions, I bridge human-AI interaction with spatial narratives. I would love to discuss how my systems design framework can expand DGI's multidisciplinary experience workflows.",
+    "outreachPitchAngle": "As a NABA (Nuova Accademia di Belle Arti, Milano) Master's graduate specializing in translating complex technological systems into tangible physical and digital interactions, I bridge human-AI interaction with spatial narratives. I would love to discuss how my integrated communication and systems framework can expand DGI's multidisciplinary experience workflows.",
     "keyWorkExamples": [
       "ABB Smart Building Systems",
       "Pirelli Experience Design",
@@ -642,7 +642,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     ],
     "whyItFitsKylie": "Logotel excels at humanizing complex technologies for enterprise ecosystems. Kylie's 8-step career engine—from understanding unfamiliar domains to structuring complexity and facilitating team alignment—directly mirrors Logotel's service design methodologies.",
     "recommendedCVTrack": "Creative / Design version",
-    "outreachPitchAngle": "Having trained in Politecnico di Milano's systems design framework with a specialization in Human-AI interaction, I develop strategic artefacts that translate complex domain shifts into collaborative physical and digital services. I am eager to explore how my creative production and AX strategy fit into Logotel's transformation teams.",
+    "outreachPitchAngle": "Having trained at NABA (Nuova Accademia di Belle Arti, Milano) in Visual Design & Integrated Marketing Communication with a focus on Human-AI interaction, I develop strategic artefacts that translate complex domain shifts into collaborative physical and digital services. I am eager to explore how my creative production and AX strategy fit into Logotel's transformation teams.",
     "keyWorkExamples": [
       "Enel Open Innovability System",
       "TIM Service Design Transformation",
@@ -689,7 +689,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     ],
     "whyItFitsKylie": "Tangity explicitly focuses on making complex tech simple and human. Kylie's focus on Agent Experience (AX) and AI transformation, paired with her Milan design foundation, allows her to serve as a key translator between engineering capabilities and intuitive human experiences.",
     "recommendedCVTrack": "Hybrid",
-    "outreachPitchAngle": "My work revolves around designing human-AI interaction and Agent Experience (AX) systems that turn opaque technological tools into intuitive narrative artefacts. I would love to connect and discuss how my multidisciplinary systems background at Polimi can add value to Tangity's AI transformation initiatives.",
+    "outreachPitchAngle": "My work revolves around designing human-AI interaction and Agent Experience (AX) systems that turn opaque technological tools into intuitive narrative artefacts. I would love to connect and discuss how my multidisciplinary visual and communication background from NABA Milano can add value to Tangity's AI transformation initiatives.",
     "keyWorkExamples": [
       "Smart Mobility Design Systems",
       "AI Conversational Ecosystem for Banking",
@@ -772,9 +772,9 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     "potentialFrictions": [
       "Corporate scale can slow initial concept iteration compared to boutique studios"
     ],
-    "whyItFitsKylie": "Kylie's proven track record with FAW-Audi automotive communication paired with her Master's from PoliMi gives her the exact hybrid edge Pininfarina demands for next-generation vehicle experience design and speculative mobility systems.",
+    "whyItFitsKylie": "Kylie's proven track record with FAW-Audi automotive communication paired with her MA from NABA (Nuova Accademia di Belle Arti, Milano) gives her the exact hybrid edge Pininfarina demands for next-generation vehicle experience design and speculative mobility systems.",
     "recommendedCVTrack": "Automotive / Brand Communication version",
-    "outreachPitchAngle": "With hands-on experience directing automotive campaigns for FAW-Audi and a Master's in Communication Design from Politecnico di Milano, I bridge speculative human-AI mobility scenarios with high-craft brand systems. I am eager to show how my 8-step creative engine can strengthen Pininfarina's next generation of vehicle interaction and spatial stories.",
+    "outreachPitchAngle": "With hands-on experience directing automotive campaigns for FAW-Audi and an MA in Visual Design & Integrated Marketing Communication from NABA (Nuova Accademia di Belle Arti, Milano), I bridge speculative human-AI mobility scenarios with high-craft brand systems. I am eager to show how my 8-step creative engine can strengthen Pininfarina's next generation of vehicle interaction and spatial stories.",
     "keyWorkExamples": [
       "Virtual Reality Cockpit & HMI Systems",
       "Teorema Concept Car Spatial & Experience Design"
@@ -987,7 +987,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     ],
     "whyItFitsKylie": "Kylie's ability to structure complex domain knowledge and lead AI transformation aligns seamlessly with Sketchin's high-level strategy and experience design initiatives.",
     "recommendedCVTrack": "Hybrid",
-    "outreachPitchAngle": "With a Master’s from Politecnico di Milano in systems and communication design, I excel at structuring complex domain knowledge into cohesive experience ecosystems. My background in AI transformation and high-craft brand narrative aligns directly with Sketchin’s ambition to shape human-machine interactions.",
+    "outreachPitchAngle": "With a Master’s from NABA (Nuova Accademia di Belle Arti, Milano) in Visual Design & Integrated Marketing Communication, I excel at structuring complex domain knowledge into cohesive experience ecosystems. My background in AI transformation and high-craft brand narrative aligns directly with Sketchin’s ambition to shape human-machine interactions.",
     "keyWorkExamples": [
       "BSI Banking Experience Redesign",
       "Future Retail Ecosystems"
@@ -1332,7 +1332,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     "potentialFrictions": [
       "Heavy emphasis on vehicle architecture requires clearly framing communication and narrative production capabilities"
     ],
-    "whyItFitsKylie": "Kylie's Politecnico di Milano background, prior experience in automotive communication (Audi), and 'translator of possibilities' methodology directly align with Granstudio's blend of speculative mobility concepts and physical execution.",
+    "whyItFitsKylie": "Kylie's NABA (Nuova Accademia di Belle Arti, Milano) background, prior experience in automotive communication (Audi), and 'translator of possibilities' methodology directly align with Granstudio's blend of speculative mobility concepts and physical execution.",
     "recommendedCVTrack": "Automotive / Brand Communication version",
     "outreachPitchAngle": "As a communication creative with direct automotive experience, I bridge the gap between speculative mobility systems and tangible brand narratives. I would love to discuss how my end-to-end concept translation and production workflow can elevate Granstudio's experiential storytelling.",
     "keyWorkExamples": [
@@ -1821,7 +1821,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     "potentialFrictions": [
       "Emphasis on long-term client retainer cycles"
     ],
-    "whyItFitsKylie": "Matches Kylie's Politecnico di Milano communication design background and ability to structure complex brand identities.",
+    "whyItFitsKylie": "Matches Kylie's NABA (Nuova Accademia di Belle Arti, Milano) visual design and integrated communication background and ability to structure complex brand identities.",
     "recommendedCVTrack": "Creative / Design version",
     "outreachPitchAngle": "Highlight bridging strategic concept formation with end-to-end communication realization in Milan.",
     "keyWorkExamples": [
@@ -1909,7 +1909,7 @@ export const SEED_STUDIOS: StudioCandidate[] = [
     "potentialFrictions": [
       "Very small core studio roster"
     ],
-    "whyItFitsKylie": "Resonates with Kylie's speculative and concept-first design philosophy (TYRANNO, Politecnico research).",
+    "whyItFitsKylie": "Resonates with Kylie's speculative and concept-first design philosophy (TYRANNO, NABA Master's research).",
     "recommendedCVTrack": "Creative / Design version",
     "outreachPitchAngle": "Pitch collaborative production and concept development on upcoming cultural and spatial exhibition projects.",
     "keyWorkExamples": [

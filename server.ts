@@ -372,7 +372,7 @@ app.post("/api/discover-studios", async (req, res) => {
 You are the automated studio & agency discovery radar agent for Kylie Bi (Multidisciplinary Communication Designer, Systems Designer & Creative Producer, "A translator of possibilities").
 
 KYLIE'S IDENTITY & TARGET ECOSYSTEM:
-- Multidisciplinary Communication Creative, Systems Designer & Creative Producer based in Milan, Italy (Master's from Politecnico di Milano).
+- Multidisciplinary Communication Creative, Systems Designer & Creative Producer based in Milan, Italy (MA in Visual Design & Integrated Marketing Communication from NABA — Nuova Accademia di Belle Arti, Milano).
 - Core strengths: Translating complex narratives and unfamiliar domains into physical, digital, and spatial artefacts; Human–AI interaction & Agent Experience (AX); AI transformation; Design strategy & systems design; Automotive/luxury communication (FAW-Audi campaigns); Speculative scenarios & exhibition systems.
 - 8-Step Career Engine: 01 Understand unfamiliar domain → 02 Identify relationships → 03 Structure complexity → 04 Create concepts / scenarios → 05 Translate into artefacts → 06 Facilitate people → 07 Design interaction / narrative / systems → 08 Coordinate implementation.
 
@@ -519,7 +519,7 @@ Draft a compelling, highly personalized, anti-cliché cold outreach email / intr
 ABOUT KYLIE BI:
 - Title: Multidisciplinary Communication Designer & Creative Producer / "A translator of possibilities"
 - Location: Milan, Italy
-- Background: Master's in Communication Design (Politecnico di Milano), Automotive brand communication (Audi integrated campaigns at FAW-Audi), Speculative & Exhibition Design (TYRANNO, The Infinite Discussion, DEEAR), Interactive visual systems.
+- Background: MA in Visual Design & Integrated Marketing Communication (NABA — Nuova Accademia di Belle Arti, Milano), Automotive brand communication (Audi integrated campaigns at FAW-Audi), Speculative & Exhibition Design (TYRANNO, The Infinite Discussion, DEEAR), Interactive visual systems.
 - Core capability: Translating high-level strategic/philosophical briefs into physical, spatial, and visual reality. Navigates seamlessly between high-level conceptual direction and granular production execution.
 - Recommended CV Track for this studio: ${studio.recommendedCVTrack || 'Creative / Design version'}
 
@@ -572,7 +572,7 @@ Output valid JSON only.
       strategicTalkingPoints: Array.isArray(parsed.strategicTalkingPoints) ? parsed.strategicTalkingPoints : [
         "Aligning on philosophy precedes media choice",
         "Experience in complex automotive and speculative production",
-        "Politecnico di Milano Master's background based locally in Milan",
+        "NABA (Nuova Accademia di Belle Arti, Milano) Master's background based locally in Milan",
       ],
     });
   } catch (error: any) {
