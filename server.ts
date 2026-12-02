@@ -126,6 +126,15 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", service: "Cognitive Career Radar API" });
 });
 
+// Download packaged blueprint posters ZIP
+app.get("/api/download-blueprints", (req, res) => {
+  const zipPath = path.resolve(process.cwd(), "public/career_os_blueprint_posters.zip");
+  if (!fs.existsSync(zipPath)) {
+    return res.status(404).json({ error: "Blueprint archive not found" });
+  }
+  return res.download(zipPath, "career_os_blueprint_posters.zip");
+});
+
 // Minimum useful characters to consider crawled page meaningful
 const MIN_USEFUL_CONTENT_CHARS = 300;
 

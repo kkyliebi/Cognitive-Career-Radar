@@ -663,116 +663,126 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
       </div>
 
       {/* Filter & View Switching Bar */}
-      <div className="bg-white rounded-2xl p-3 border border-[#e4e0d5] shadow-xs flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
-        {/* Editorial Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-medium ${
-              activeCategory === 'all'
-                ? 'bg-[#0c2b21] text-white font-bold shadow-xs'
-                : 'bg-[#f4f2ea] text-[#345244] hover:bg-[#eae6dc]'
-            }`}
-          >
-            All Records ({counts.all})
-          </button>
+      <div className="bg-white rounded-2xl px-3.5 py-2.5 border border-[#e4e0d5] shadow-xs flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+        <button
+          onClick={() => setActiveCategory('all')}
+          className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 font-medium ${
+            activeCategory === 'all'
+              ? 'bg-[#0c2b21] text-white font-bold shadow-xs'
+              : 'bg-[#f4f2ea] text-[#345244] hover:bg-[#eae6dc]'
+          }`}
+        >
+          All Records ({counts.all})
+        </button>
 
-          <button
-            onClick={() => setActiveCategory('application')}
-            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
-              activeCategory === 'application'
-                ? 'bg-[#9ad3fa] text-[#082d47] font-bold shadow-xs'
-                : 'bg-[#f4f2ea] text-[#082d47] hover:bg-[#e0f2fe]'
-            }`}
-          >
-            Application Index ({counts.application})
-          </button>
+        <button
+          onClick={() => setActiveCategory('application')}
+          className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 font-semibold ${
+            activeCategory === 'application'
+              ? 'bg-[#9ad3fa] text-[#082d47] font-bold shadow-xs'
+              : 'bg-[#f4f2ea] text-[#082d47] hover:bg-[#e0f2fe]'
+          }`}
+        >
+          Application Index ({counts.application})
+        </button>
 
-          <button
-            onClick={() => setActiveCategory('target')}
-            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
-              activeCategory === 'target'
-                ? 'bg-[#fca590] text-[#4f1609] font-bold shadow-xs'
-                : 'bg-[#f4f2ea] text-[#4f1609] hover:bg-[#ffe4de]'
-            }`}
-          >
-            Target List ({counts.target})
-          </button>
+        <button
+          onClick={() => setActiveCategory('target')}
+          className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 font-semibold ${
+            activeCategory === 'target'
+              ? 'bg-[#fca590] text-[#4f1609] font-bold shadow-xs'
+              : 'bg-[#f4f2ea] text-[#4f1609] hover:bg-[#ffe4de]'
+          }`}
+        >
+          Target List ({counts.target})
+        </button>
 
-          <button
-            onClick={() => setActiveCategory('outreach')}
-            className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap font-semibold ${
-              activeCategory === 'outreach'
-                ? 'bg-[#f7a8d8] text-[#58153c] font-bold shadow-xs'
-                : 'bg-[#f4f2ea] text-[#58153c] hover:bg-[#fce7f3]'
-            }`}
+        <button
+          onClick={() => setActiveCategory('outreach')}
+          className={`px-3 py-1.5 rounded-full text-xs transition-all whitespace-nowrap shrink-0 font-semibold ${
+            activeCategory === 'outreach'
+              ? 'bg-[#f7a8d8] text-[#58153c] font-bold shadow-xs'
+              : 'bg-[#f4f2ea] text-[#58153c] hover:bg-[#fce7f3]'
+          }`}
+        >
+          Direct Outreach ({counts.outreach})
+        </button>
+
+        {/* Explicit Sort Select */}
+        <div className="flex items-center space-x-1 bg-[#f4f2ea] border border-[#ded9cb] rounded-full px-2.5 py-1.5 shrink-0">
+          <ArrowUpDown className="w-3 h-3 text-[#5a766a] shrink-0" />
+          <select
+            value={`${sortField}-${sortDirection}`}
+            onChange={(e) => {
+              const [f, d] = e.target.value.split('-') as [RecordSortField, RecordSortDirection];
+              setSortField(f);
+              setSortDirection(d);
+            }}
+            className="bg-transparent border-none text-[#0c2b21] text-xs font-semibold focus:outline-none cursor-pointer pr-0.5"
           >
-            Direct Outreach ({counts.outreach})
-          </button>
+            <option value="date-desc">Date: Newest First</option>
+            <option value="date-asc">Date: Oldest First</option>
+            <option value="id-desc">ID: High to Low</option>
+            <option value="id-asc">ID: Low to High</option>
+            <option value="company-asc">Studio: A → Z</option>
+            <option value="company-desc">Studio: Z → A</option>
+            <option value="status-asc">Status: Grouped</option>
+          </select>
         </div>
 
-        {/* Status Filter, Channel Filter, Sort Selector & Search */}
-        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          {/* Explicit Sort Select */}
-          <div className="flex items-center space-x-1 bg-[#f4f2ea] border border-[#ded9cb] rounded-full px-2.5 py-1">
-            <ArrowUpDown className="w-3 h-3 text-[#5a766a]" />
-            <select
-              value={`${sortField}-${sortDirection}`}
-              onChange={(e) => {
-                const [f, d] = e.target.value.split('-') as [RecordSortField, RecordSortDirection];
-                setSortField(f);
-                setSortDirection(d);
-              }}
-              className="bg-transparent border-none text-[#0c2b21] text-xs font-semibold focus:outline-none cursor-pointer pr-1"
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="bg-[#f4f2ea] border border-[#ded9cb] text-[#0c2b21] text-xs font-semibold rounded-full px-2.5 py-1.5 max-w-[118px] truncate shrink-0 focus:bg-white focus:ring-2 focus:ring-[#d4f04c] focus:border-[#0c2b21] cursor-pointer"
+        >
+          <option value="all">Status: All</option>
+          <option value="Applied">Applied</option>
+          <option value="Outreach Sent">Pitch Sent</option>
+          <option value="Target — No Route">Target — No Route</option>
+          <option value="Interviewing">Interviewing</option>
+          <option value="In Dialogue">In Dialogue</option>
+          <option value="Rejected">Archived</option>
+        </select>
+
+        <select
+          value={channelFilter}
+          onChange={(e) => setChannelFilter(e.target.value)}
+          className="bg-[#f4f2ea] border border-[#ded9cb] text-[#0c2b21] text-xs font-semibold rounded-full px-2.5 py-1.5 max-w-[128px] truncate shrink-0 focus:bg-white focus:ring-2 focus:ring-[#d4f04c] focus:border-[#0c2b21] cursor-pointer"
+        >
+          <option value="all">Channel: All</option>
+          {APPLICATION_CHANNEL_OPTIONS.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
+
+        {/* Fixed-width inline Search input */}
+        <div className="relative w-[152px] shrink-0">
+          <Search className="w-3.5 h-3.5 text-[#6c867a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && searchQuery) {
+                setSearchQuery('');
+              }
+            }}
+            className="w-full bg-[#f4f2ea] border border-[#ded9cb] rounded-full pl-8 pr-7 py-1.5 text-xs text-[#0c2b21] placeholder-[#799587] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d4f04c] focus:border-[#0c2b21] font-medium"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              title="Clear search"
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#718d80] hover:text-[#0c2b21] transition-colors cursor-pointer"
             >
-              <option value="date-desc">Date: Newest First (最新在前)</option>
-              <option value="date-asc">Date: Oldest First (最早在前)</option>
-              <option value="id-desc">ID: High to Low (编号倒序)</option>
-              <option value="id-asc">ID: Low to High (编号正序)</option>
-              <option value="company-asc">Studio: A → Z</option>
-              <option value="company-desc">Studio: Z → A</option>
-              <option value="status-asc">Status: Grouped</option>
-            </select>
-          </div>
-
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#f4f2ea] border border-[#ded9cb] text-[#0c2b21] text-xs font-semibold rounded-full px-3 py-1.5 focus:bg-white focus:ring-2 focus:ring-[#d4f04c] focus:border-[#0c2b21]"
-          >
-            <option value="all">Status: All</option>
-            <option value="Applied">Applied</option>
-            <option value="Outreach Sent">Pitch Sent</option>
-            <option value="Target — No Route">Target — No Route</option>
-            <option value="Interviewing">Interviewing</option>
-            <option value="In Dialogue">In Dialogue</option>
-            <option value="Rejected">Archived</option>
-          </select>
-
-          <select
-            value={channelFilter}
-            onChange={(e) => setChannelFilter(e.target.value)}
-            className="bg-[#f4f2ea] border border-[#ded9cb] text-[#0c2b21] text-xs font-semibold rounded-full px-3 py-1.5 focus:bg-white focus:ring-2 focus:ring-[#d4f04c] focus:border-[#0c2b21]"
-          >
-            <option value="all">Channel: All</option>
-            {APPLICATION_CHANNEL_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-
-          {/* Search Box */}
-          <div className="relative w-full sm:w-52">
-            <Search className="w-3.5 h-3.5 text-[#6c867a] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search company, CV..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#f4f2ea] border border-[#ded9cb] rounded-full pl-9 pr-3 py-1.5 text-xs text-[#0c2b21] placeholder-[#799587] focus:bg-white focus:ring-2 focus:ring-[#d4f04c] focus:border-[#0c2b21] font-medium"
-            />
-          </div>
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </div>
 

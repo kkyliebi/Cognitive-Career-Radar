@@ -13,7 +13,7 @@ export const DnaProtocolView: React.FC<DnaProtocolViewProps> = ({
   const palette = EDITORIAL_PALETTES[editorialTheme] || EDITORIAL_PALETTES.petrol;
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-12 text-[#0c2b21]">
+    <div className="space-y-6 pb-12 text-[#0c2b21]">
       {/* Editorial Header Banner */}
       <div className={`${palette.bgClass} ${palette.textClass} rounded-3xl p-6 sm:p-8 border ${palette.borderClass} ${palette.glowClass} relative overflow-hidden shadow-md transition-colors`}>
         <div className={`absolute -right-8 -bottom-10 text-[120px] font-serif font-black ${palette.watermarkTextClass} select-none pointer-events-none`}>
@@ -135,7 +135,7 @@ export const DnaProtocolView: React.FC<DnaProtocolViewProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
             <div className="p-4 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl">
               <span className="font-serif font-bold text-sm text-[#0369a1] block mb-1">
                 Human–AI Interaction &amp; AI Transformation

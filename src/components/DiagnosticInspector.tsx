@@ -178,7 +178,7 @@ Responsibilities:
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto text-[#0c2b21]">
+    <div className="space-y-6 text-[#0c2b21]">
       {/* Editorial Diagnostic Header */}
       <div className={`${palette.bgClass} ${palette.textClass} rounded-3xl p-6 sm:p-8 border ${palette.borderClass} ${palette.glowClass} relative overflow-hidden shadow-md transition-colors`}>
         <div className={`absolute -right-8 -bottom-10 text-[110px] font-serif font-black ${palette.watermarkTextClass} select-none pointer-events-none`}>
