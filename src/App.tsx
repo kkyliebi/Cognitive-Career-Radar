@@ -35,20 +35,20 @@ export default function App() {
 
   // Records state (User's master application index, target list, and direct outreach)
   const [records, setRecords] = useState<ApplicationRecord[]>(() => {
-    const savedV8 = localStorage.getItem('kylie_career_records_v8');
-    if (savedV8) {
+    const savedV9 = localStorage.getItem('kylie_career_records_v9');
+    if (savedV9) {
       try {
-        const parsed = JSON.parse(savedV8);
+        const parsed = JSON.parse(savedV9);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const parsedIds = new Set(parsed.map((r) => r.id));
           const missingSeeds = SEED_RECORDS.filter((r) => !parsedIds.has(r.id));
           return sortRecordsStandard([...parsed, ...missingSeeds]);
         }
       } catch (e) {
-        console.error('Failed to parse saved records v8 from localStorage', e);
+        console.error('Failed to parse saved records v9 from localStorage', e);
       }
     }
-    // If upgrading from v7, seed fresh MASTER_RECORDS to pick up enriched updates
+    // Seed fresh MASTER_RECORDS to pick up enriched updates
     return sortRecordsStandard(SEED_RECORDS);
   });
 
@@ -111,7 +111,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('kylie_career_records_v8', JSON.stringify(records));
+      localStorage.setItem('kylie_career_records_v9', JSON.stringify(records));
       // Clean up legacy keys
       localStorage.removeItem('kylie_career_records_v1');
       localStorage.removeItem('kylie_career_records_v2');
@@ -120,6 +120,7 @@ export default function App() {
       localStorage.removeItem('kylie_career_records_v5');
       localStorage.removeItem('kylie_career_records_v6');
       localStorage.removeItem('kylie_career_records_v7');
+      localStorage.removeItem('kylie_career_records_v8');
     } catch (e) {
       console.warn('LocalStorage save failed for records:', e);
     }

@@ -16,7 +16,7 @@ import {
   Trash2,
   Calendar,
   Building,
-  DollarSign,
+  Euro,
   FileText,
   Clock,
   Sparkles,
@@ -925,7 +925,7 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                         </div>
                         {record.compensation && record.compensation !== '—' && (
                           <div className="text-[11px] text-[#0a3824] font-semibold mt-0.5 flex items-center space-x-1 truncate">
-                            <DollarSign className="w-2.5 h-2.5 shrink-0" />
+                            <Euro className="w-2.5 h-2.5 shrink-0" />
                             <span className="truncate">{record.compensation}</span>
                           </div>
                         )}
