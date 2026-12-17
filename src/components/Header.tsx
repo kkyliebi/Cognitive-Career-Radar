@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Compass, Zap, ListFilter, BookOpen, Database, Radio, ArrowUpRight, Palette, Check, Download, Upload, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Compass, Database, Download, Upload, RefreshCw, Palette, Lock, Unlock, LogOut, Eye } from 'lucide-react';
 import { EditorialTheme } from '../types';
 import { EDITORIAL_PALETTES } from '../utils/theme';
 
@@ -18,6 +18,13 @@ interface HeaderProps {
   onExportBackup?: () => void;
   onImportBackup?: (data: any) => void;
   onResetToMasterSeed?: () => void;
+  vaultMode?: 'loading' | 'dev-editor' | 'owner-auth' | 'public';
+  isSignedInOwner?: boolean;
+  previewAsVisitor?: boolean;
+  authBusy?: boolean;
+  onOwnerSignIn?: () => void;
+  onOwnerSignOut?: () => void;
+  onToggleVisitorPreview?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -29,6 +36,13 @@ export const Header: React.FC<HeaderProps> = ({
   onExportBackup,
   onImportBackup,
   onResetToMasterSeed,
+  vaultMode = 'public',
+  isSignedInOwner = false,
+  previewAsVisitor = false,
+  authBusy = false,
+  onOwnerSignIn,
+  onOwnerSignOut,
+  onToggleVisitorPreview,
 }) => {
   const palette = EDITORIAL_PALETTES[editorialTheme] || EDITORIAL_PALETTES.petrol;
   const [showPaletteMenu, setShowPaletteMenu] = useState(false);
@@ -105,16 +119,56 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="hidden md:inline">Import</span>
               </button>
             )}
-            {onResetToMasterSeed && (
+            {onResetToMasterSeed && (vaultMode === 'dev-editor' || vaultMode === 'owner-auth') && !previewAsVisitor && (
               <button
                 type="button"
                 onClick={onResetToMasterSeed}
-                title="一键同步主数据库 (57 Studios & 32 Records)"
+                title="Sync master vault from server"
                 className="px-2 py-0.5 rounded-full text-[10px] font-mono transition-all text-white/80 hover:text-white hover:bg-white/10 flex items-center space-x-1"
               >
                 <RefreshCw className="w-3 h-3 text-cyan-300" />
                 <span className="hidden lg:inline">Master Sync</span>
               </button>
+            )}
+            {(vaultMode === 'dev-editor' || previewAsVisitor) && onToggleVisitorPreview && !isSignedInOwner && (
+              <button
+                type="button"
+                onClick={onToggleVisitorPreview}
+                title={previewAsVisitor ? 'Return to owner editor view' : 'Preview empty public visitor experience'}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-mono transition-all flex items-center space-x-1 ${
+                  previewAsVisitor
+                    ? 'bg-[#d4f04c] text-[#0c2b21] font-bold'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                <Eye className="w-3 h-3" />
+                <span className="hidden md:inline">{previewAsVisitor ? 'Exit Visitor' : 'Visitor View'}</span>
+              </button>
+            )}
+            {isSignedInOwner && onOwnerSignOut ? (
+              <button
+                type="button"
+                onClick={onOwnerSignOut}
+                title="Sign out and lock private records"
+                className="px-2 py-0.5 rounded-full text-[10px] font-mono transition-all bg-white/15 text-[#d4f04c] hover:bg-white/25 flex items-center space-x-1"
+              >
+                <Unlock className="w-3 h-3" />
+                <span className="hidden md:inline">Owner</span>
+                <LogOut className="w-2.5 h-2.5 ml-0.5 opacity-80" />
+              </button>
+            ) : (
+              vaultMode === 'public' && onOwnerSignIn && (
+                <button
+                  type="button"
+                  onClick={onOwnerSignIn}
+                  disabled={authBusy}
+                  title="Owner Sign-In (kkyliebi@gmail.com)"
+                  className="px-2 py-0.5 rounded-full text-[10px] font-mono transition-all text-white/75 hover:text-white hover:bg-white/10 flex items-center space-x-1 disabled:opacity-50"
+                >
+                  <Lock className="w-3 h-3 text-[#d4f04c]" />
+                  <span className="hidden md:inline">{authBusy ? 'Signing in...' : 'Owner Login'}</span>
+                </button>
+              )
             )}
           </div>
 

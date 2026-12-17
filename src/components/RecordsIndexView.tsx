@@ -1125,6 +1125,52 @@ export const RecordsIndexView: React.FC<RecordsIndexViewProps> = ({
                   </React.Fragment>
                 );
               })}
+              {filteredRecords.length === 0 && (
+                <tr>
+                  <td colSpan={9} className="py-16 px-6 text-center">
+                    <div className="max-w-md mx-auto space-y-3">
+                      <div className="w-11 h-11 rounded-2xl bg-[#f4f2ea] border border-[#ded9cb] flex items-center justify-center mx-auto text-[#0c2b21]">
+                        <Database className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-base font-serif font-bold text-[#0c2b21]">
+                        {records.length === 0
+                          ? 'Application Ledger Is Empty'
+                          : 'No Records Match Current Filters'}
+                      </h3>
+                      <p className="text-xs text-[#5a766a] leading-relaxed">
+                        {records.length === 0
+                          ? 'Log a new studio touchpoint or import a CSV/JSON file to test channel tracking, sorting, and exports in this session.'
+                          : 'Try adjusting your search query, category filter, or status filter to view matching entries.'}
+                      </p>
+                      <div className="pt-1 flex items-center justify-center gap-2">
+                        {records.length === 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => setIsAddModalOpen(true)}
+                            className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${palette.buttonBgClass} ${palette.buttonTextClass} ${palette.buttonHoverBgClass} transition-all shadow-xs`}
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>Log New Record</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveCategory('all');
+                              setStatusFilter('all');
+                              setChannelFilter('all');
+                              setSearchQuery('');
+                            }}
+                            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#f4f2ea] hover:bg-[#e8e4d8] text-[#0c2b21] border border-[#ded9cb] transition-all"
+                          >
+                            <span>Reset Filters</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

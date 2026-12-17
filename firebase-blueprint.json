@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "VaultRecord": {
+      "title": "VaultRecord",
+      "description": "Private career application, target, or direct outreach record owned by Kylie Bi.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner.",
+          "maxLength": 128
+        },
+        "id": {
+          "type": "string",
+          "description": "Record identifier such as APP-04, TGT-001, or OUT-001.",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "category": {
+          "type": "string",
+          "enum": ["application", "target", "outreach"],
+          "maxLength": 32
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "position": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "applicationLink": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "applicationChannels": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cvVersion": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Applied",
+            "Rejected",
+            "Target — No Route",
+            "Outreach Sent",
+            "Auto-confirmation received",
+            "Interviewing",
+            "In Dialogue",
+            "Offer",
+            "Draft"
+          ],
+          "maxLength": 64
+        },
+        "feedback": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "compensation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lastUpdate": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "targetRoles": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "milanOffice": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "priority": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "nextStep": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "targetAccount": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "channel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "purpose": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "messageType": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "portfolioOffered": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "category",
+        "date",
+        "company",
+        "position",
+        "applicationLink",
+        "applicationChannels",
+        "cvVersion",
+        "status",
+        "feedback",
+        "lastUpdate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultStudioState": {
+      "title": "VaultStudioState",
+      "description": "Private pipeline stage overrides for Radar studio candidates owned by Kylie Bi.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "pipelineStatus": {
+          "type": "string",
+          "enum": [
+            "discovered",
+            "saved",
+            "outreach_prepared",
+            "contacted",
+            "interviewing",
+            "archived",
+            "dismissed"
+          ],
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "pipelineStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/vaultRecords/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/VaultRecord"
+      },
+      "description": "Owner-only collection storing private application, target, and outreach records."
+    },
+    "/vaultStudios/{studioId}": {
+      "schema": {
+        "$ref": "#/entities/VaultStudioState"
+      },
+      "description": "Owner-only collection storing personal pipeline statuses for studios."
+    }
+  }
+}

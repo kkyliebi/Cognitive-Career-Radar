@@ -3,6 +3,8 @@ import path from "path";
 import fs from "fs";
 import { GoogleGenAI } from "@google/genai";
 import { createServer as createViteServer } from "vite";
+import { initializeApp as initializeAdminApp, getApps as getAdminApps, getApp as getAdminApp } from "firebase-admin/app";
+import { getAuth as getAdminAuth } from "firebase-admin/auth";
 
 const app = express();
 const PORT = 3000;
@@ -10,24 +12,104 @@ const PORT = 3000;
 app.use(express.json({ limit: "25mb" }));
 
 const PERSISTED_DATA_PATH = path.resolve(process.cwd(), "src/data/persistedState.json");
+const FIREBASE_CONFIG_PATH = path.resolve(process.cwd(), "firebase-applet-config.json");
+const OWNER_EMAIL = "kkyliebi@gmail.com";
+
+function getFirebaseProjectId(): string | null {
+  try {
+    if (fs.existsSync(FIREBASE_CONFIG_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(FIREBASE_CONFIG_PATH, "utf-8"));
+      if (parsed?.projectId && parsed.projectId !== "remixed-project-id") {
+        return String(parsed.projectId);
+      }
+    }
+  } catch (err) {
+    console.warn("[Auth] Failed to read firebase-applet-config.json:", err);
+  }
+  return null;
+}
+
+function getAdminAuthVerifier() {
+  const projectId = getFirebaseProjectId();
+  if (!projectId) return null;
+  const adminApp = getAdminApps().length ? getAdminApp() : initializeAdminApp({ projectId });
+  return getAdminAuth(adminApp);
+}
+
+function isDevEditorRequest(req: express.Request): boolean {
+  if (process.env.NODE_ENV === "production") return false;
+  if (process.argv[1]?.endsWith(".cjs")) return false;
+  if (req.query.preview === "public" || req.headers["x-preview-mode"] === "public") return false;
+
+  const host = (req.headers["x-forwarded-host"] || req.headers.host || "").toString().toLowerCase();
+  if (host.includes("ais-pre-") || host.includes(".ai.studio")) {
+    return false;
+  }
+  return host.includes("localhost") || host.includes("127.0.0.1") || host.includes("ais-dev-");
+}
+
+async function resolveAccessMode(
+  req: express.Request
+): Promise<{ authorized: boolean; mode: "dev-editor" | "owner-auth" | "public" }> {
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith("Bearer ")) {
+    const token = authHeader.slice(7).trim();
+    if (token) {
+      try {
+        const verifier = getAdminAuthVerifier();
+        if (verifier) {
+          const decoded = await verifier.verifyIdToken(token);
+          if (decoded.email_verified === true && decoded.email?.toLowerCase() === OWNER_EMAIL) {
+            return { authorized: true, mode: "owner-auth" };
+          }
+        }
+      } catch (err: any) {
+        console.warn("[Auth] Firebase ID token verification rejected:", err?.message || err);
+      }
+    }
+  }
+
+  if (isDevEditorRequest(req)) {
+    return { authorized: true, mode: "dev-editor" };
+  }
+
+  return { authorized: false, mode: "public" };
+}
 
 // Persistent State Storage Endpoints
-app.get("/api/state", (req, res) => {
+app.get("/api/state", async (req, res) => {
   try {
+    const access = await resolveAccessMode(req);
+    if (!access.authorized) {
+      return res.json({
+        mode: "public",
+        studios: null,
+        records: [],
+      });
+    }
+
     if (fs.existsSync(PERSISTED_DATA_PATH)) {
       const raw = fs.readFileSync(PERSISTED_DATA_PATH, "utf-8");
       const parsed = JSON.parse(raw);
-      return res.json(parsed);
+      return res.json({
+        ...parsed,
+        mode: access.mode,
+      });
     }
-    return res.json({ studios: null, records: null });
+    return res.json({ mode: access.mode, studios: null, records: null });
   } catch (err: any) {
     console.warn("[Storage API] Failed to load persisted state:", err);
     return res.status(500).json({ error: "Failed to read state file" });
   }
 });
 
-app.post("/api/state", (req, res) => {
+app.post("/api/state", async (req, res) => {
   try {
+    const access = await resolveAccessMode(req);
+    if (!access.authorized) {
+      return res.status(401).json({ error: "Owner authentication required." });
+    }
+
     const { studios, records } = req.body;
     const payload = {
       studios: Array.isArray(studios) ? studios : undefined,
@@ -42,7 +124,7 @@ app.post("/api/state", (req, res) => {
     }
     
     fs.writeFileSync(PERSISTED_DATA_PATH, JSON.stringify(payload, null, 2), "utf-8");
-    return res.json({ success: true, timestamp: payload.updatedAt });
+    return res.json({ success: true, mode: access.mode, timestamp: payload.updatedAt });
   } catch (err: any) {
     console.error("[Storage API] Failed to write persisted state:", err);
     return res.status(500).json({ error: "Failed to save state file" });
